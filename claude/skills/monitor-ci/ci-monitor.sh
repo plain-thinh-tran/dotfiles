@@ -3,7 +3,7 @@
 # Companion to the monitor-ci skill (see SKILL.md).
 #
 # Enforces the fixed monitoring layout and loop:
-#   - poll every INTERVAL until all checks pass, a real failure appears, or TIMEOUT
+#   - wait for a PR event (gh event listen), at most INTERVAL, then re-read checks until all checks pass, a real failure appears, or TIMEOUT
 #   - ignore "Mergify Merge Protections" (a merge gate, not a real check)
 #   - on failure with nothing else pending:
 #       * auto-rerun ONLY known-flaky jobs, max MAX_RERUNS rounds
@@ -50,6 +50,17 @@ REPO="$(gh repo view --json nameWithOwner --jq '.nameWithOwner' 2>/dev/null || e
 
 pr_head_sha() {
   gh pr view "$PR" --json headRefOid --jq '.headRefOid' 2>/dev/null
+}
+
+PR_EVENTS='com.github.pull_request.check_suite.status.changed.v1,com.github.pull_request.head.changed.v1,com.github.pull_request.state.changed.v1'
+
+wait_for_change() {
+  local rc=0
+  gh event listen --resource "https://github.com/${REPO}/pull/${PR}" --event "$PR_EVENTS" \
+    --timeout "${INTERVAL}s" >/dev/null 2>&1 || rc=$?
+  if [ "$rc" -ne 0 ] && [ "$rc" -ne 8 ]; then
+    sleep "$INTERVAL"
+  fi
 }
 
 checks_json() {
@@ -130,7 +141,7 @@ while :; do
         echo "⏱ timeout after ${TIMEOUT}s — stopping"
         exit 2
       fi
-      sleep "$INTERVAL"
+      wait_for_change
       continue
     fi
 
@@ -199,5 +210,5 @@ while :; do
     exit 2
   fi
 
-  sleep "$INTERVAL"
+  wait_for_change
 done

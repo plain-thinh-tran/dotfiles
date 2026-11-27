@@ -16,7 +16,7 @@ Monitor CI for a PR on `team-plain/services`. `ci-monitor.sh` runs the loop; thi
 ./ci-monitor.sh [-p <PR>] [-i <interval_sec>] [-t <timeout_sec>]
 ```
 
-Defaults: PR from current branch, interval 300s, timeout 3600s. Exit codes: `0` all green, `1` real failure or flaky exhausted, `2` timeout.
+Defaults: PR from current branch, interval 300s, timeout 3600s. Between polls it waits on GitHub Event Streams (`gh event listen` for check suite, head and state changes, gh 2.105+), so it re-reads checks as soon as a check suite completes; the interval is only the cap. Without stream access (an account not in the preview gets a 403) it falls back to sleeping the interval. Run it from a checkout of the PR's repo. Exit codes: `0` all green, `1` real failure or flaky exhausted, `2` timeout.
 
 The script does not read review comments. Between polls, check for new PR review comments (skip bugbot) and surface them.
 

@@ -6,5 +6,8 @@
     "git.openRepositoryInParentFolders": "never",
     "window.autoDetectColorScheme": true,
     "cursor.composer.queueMessageDefaultBehavior": "steer",
-    "githubPullRequests.pullBranch": "never"
+    "githubPullRequests.pullBranch": "never",
+    "workbench.preferredDarkColorTheme": "GitHub Dark Default",
+    "workbench.preferredLightColorTheme": "GitHub Light Default",
+    "workbench.colorTheme": "GitHub Dark Default"
 }

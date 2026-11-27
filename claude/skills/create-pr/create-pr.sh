@@ -9,17 +9,20 @@
 #   3. All working-tree changes committed
 #   4. Pre-push checks (typecheck + format:fix) when the repo defines them;
 #      typecheck goes through ~/.claude/bin/typecheck-changed
-#   5. Rebase on origin/<base>, then push
+#   5. Rebase on origin/<base> (or origin/<parent> with -s), then push
 #   6. A PR with a proper title and a body that is ONLY the Linear link,
 #      or the Error Tracking skeleton when -e is given; -p adds the Plain thread to the Fixes line
+#   7. With -s <parent branch>: the PR goes on top of the parent's open PR and is linked
+#      into its GitHub stack (gh stack link), staying a draft
 #
 # Usage:
-#   create-pr.sh [-l <LINEAR_ID>] -t "<Category>: <title>" [-m "<commit msg>"] [-b <base>] [-e <error tracking url>] [-p <plain thread url> [-r <T-ref>]]
+#   create-pr.sh [-l <LINEAR_ID>] -t "<Category>: <title>" [-m "<commit msg>"] [-b <base> | -s <parent branch>] [-e <error tracking url>] [-p <plain thread url> [-r <T-ref>]]
 #
 # Example:
 #   create-pr.sh -l PE-192 -t "Fix: correlationId propagation for DLQ debugging"
 #   create-pr.sh -l PE-1120 -t "Fix: tolerate legacy customer emails" \
 #     -e https://app.datadoghq.eu/error-tracking/issue/42245ec8-b37b-11f1-a5b0-da7ad0900005
+#   create-pr.sh -l PE-193 -t "Feature: use the new column" -s PE-192/add-the-column
 #   create-pr.sh -l CORE-3013 -t "Fix: keep Next in queue in the board's column order" \
 #     -p https://app.plain.com/workspace/w_01G0EZ1XTM37C5X11SQTDNCTM1/thread/th_01M5DGNQJHXYQE6HXM58JB6KAP -r T-37240
 
@@ -34,13 +37,15 @@ BASE="main"
 ERROR_URL=""
 PLAIN_URL=""
 PLAIN_REF=""
+PARENT=""
 
-while getopts ":l:t:m:b:e:p:r:h" opt; do
+while getopts ":l:t:m:b:s:e:p:r:h" opt; do
   case "$opt" in
     l) LINEAR_ID="$OPTARG" ;;
     t) TITLE="$OPTARG" ;;
     m) COMMIT_MSG="$OPTARG" ;;
     b) BASE="$OPTARG" ;;
+    s) PARENT="$OPTARG" ;;
     e) ERROR_URL="$OPTARG" ;;
     p) PLAIN_URL="$OPTARG" ;;
     r) PLAIN_REF="$OPTARG" ;;
@@ -76,6 +81,11 @@ if [ -n "$ERROR_URL" ]; then
     || die "-e must be a Datadog error tracking url, got: $ERROR_URL"
 fi
 
+if [ -n "$PARENT" ]; then
+  [ "$BASE" = main ] || die "-s stacks on the parent's PR; drop -b"
+  BASE="$PARENT"
+fi
+
 # inject the Linear id into the category prefix: "Refactor: x" -> "Refactor(PE-484): x"
 # leave the title untouched if it already carries a (ID) or has no category prefix
 DESCRIPTION="$TITLE"
@@ -90,11 +100,31 @@ unset GH_TOKEN || true
 BRANCH="$(git branch --show-current)"
 [ -n "$BRANCH" ] || die "detached HEAD; checkout a branch"
 [ "$BRANCH" != "$BASE" ] || die "refusing to open a PR from $BASE; make a feature branch"
+case "$BRANCH" in main|master) die "refusing to open a PR from $BRANCH; make a feature branch" ;; esac
 
 # 0. if a PR already exists for this branch, do nothing (no commit, push, or edit)
 if EXISTING_URL="$(gh pr view "$BRANCH" --json url --jq '.url' 2>/dev/null)" && [ -n "$EXISTING_URL" ]; then
   echo "PR already exists, nothing to do: $EXISTING_URL"
   exit 0
+fi
+
+# stacked PRs need the parent's PR open, so fail before touching the branch
+if [ -n "$PARENT" ]; then
+  PARENT_JSON="$(gh pr view "$PARENT" --json number,state,isDraft,url,baseRefName 2>/dev/null || true)"
+  [ "$(printf '%s' "$PARENT_JSON" | jq -r '.state // empty')" = OPEN ] \
+    || die "no open PR for parent branch $PARENT; open it first (create-pr.sh on that branch)"
+  PARENT_PR="$(printf '%s' "$PARENT_JSON" | jq -r '.number')"
+  PARENT_DRAFT="$(printf '%s' "$PARENT_JSON" | jq -r '.isDraft')"
+  PARENT_REPO="$(printf '%s' "$PARENT_JSON" | jq -r '.url' | cut -d/ -f4,5)"
+  STACK_TOP="$(gh api "repos/$PARENT_REPO/stacks?pull_request=$PARENT_PR" --jq '.[0].pull_requests[-1].number // empty' 2>/dev/null || true)"
+  [ -z "$STACK_TOP" ] || [ "$STACK_TOP" = "$PARENT_PR" ] \
+    || die "#$PARENT_PR is mid stack (top is #$STACK_TOP); stack on the top PR's branch, or insert by hand (gh stack unstack, then gh stack link in order)"
+  PARENT_BASE="$(printf '%s' "$PARENT_JSON" | jq -r '.baseRefName')"
+  if [ -z "$STACK_TOP" ] && [ "$PARENT_BASE" != main ] && [ "$PARENT_BASE" != master ]; then
+    die "#$PARENT_PR targets $PARENT_BASE but is not in a GitHub stack; link its chain first (gh stack link --remote origin <bottom pr> ... <top pr>)"
+  fi
+  CHILDREN="$(gh pr list --base "$PARENT" --state open --json number --jq 'map("#\(.number)") | join(" ")')"
+  [ -z "$CHILDREN" ] || die "#$PARENT_PR already has PRs on top ($CHILDREN); stack on the top PR's branch"
 fi
 
 # 2. rename branch to <LINEAR_ID>/<slug> unless it already carries the id; <slug> without a Linear id
@@ -222,4 +252,13 @@ if [ -n "$PLAIN_URL" ]; then
 fi
 
 gh pr create --draft --base "$BASE" --head "$BRANCH" --title "$TITLE" --body "$BODY"
+
+# 7. link a stacked PR into the parent's stack; link can mark PRs ready, so restore drafts
+if [ -n "$PARENT" ]; then
+  NEW_PR="$(gh pr view "$BRANCH" --json number --jq '.number')"
+  gh stack link --remote origin "$PARENT_PR" "$NEW_PR"
+  gh pr ready "$NEW_PR" --undo >/dev/null 2>&1 || true
+  [ "$PARENT_DRAFT" != true ] || gh pr ready "$PARENT_PR" --undo >/dev/null 2>&1 || true
+fi
+
 gh pr view "$BRANCH" --json url --jq '.url'

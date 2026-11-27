@@ -1,6 +1,6 @@
 ---
 name: create-pr
-description: Create a pull request with rebase, Linear issue link, and a lean description with a flow diagram. Also use when writing or editing a PR description.
+description: Create a pull request, including a PR stacked on another PR (gh stack), with rebase, Linear issue link, and a lean description with a flow diagram. Also use when writing or editing a PR description.
 allowed-tools: Bash, Read, Grep, Glob
 ---
 
@@ -13,10 +13,25 @@ allowed-tools: Bash, Read, Grep, Glob
 `create-pr.sh` requires a Linear id in team-plain repos and refuses one anywhere else (no Linear issues for PewhProgrammer or other repos; there it skips the id, the `> Fixes` line, and `-e`). It renames the branch to `<LINEAR_ID>/<slug>` (or `<slug>` without an id) (slug from the description only, so `-l PE-521 -t "Fix: mute weekday only cron monitors"` → `PE-521/mute-weekday-only-cron-monitors`), commits all changes, runs the pre-push checks (typecheck + `format:fix` on JS/TS repos; typecheck goes through `~/.claude/bin/typecheck-changed`), rebases on the base, pushes, and opens a draft PR whose body starts with a `> Fixes [LINEAR_ID](url)` blockquote followed by an HTML comment containing GitHub callout templates (plus an Error Tracking skeleton with `-e`, see below) (NOTE, TIP, IMPORTANT, WARNING, CAUTION) for you to fill out. It injects the Linear id into the title (`Refactor: x` → `Refactor(PE-484): x`) and does nothing if a PR already exists for the branch.
 
 ```bash
-./create-pr.sh [-l PE-192] -t "<Category>: <title>" [-m "<commit msg>"] [-b <base>] [-e <error tracking url>] [-p <plain thread url> -r <T-ref>]
+./create-pr.sh [-l PE-192] -t "<Category>: <title>" [-m "<commit msg>"] [-b <base> | -s <parent branch>] [-e <error tracking url>] [-p <plain thread url> -r <T-ref>]
 ```
 
 Prerequisite (team-plain repos only): a Linear id. If none exists, create it with the `create-linear-issue` skill; the script will not run without a valid id.
+
+## Stacked PRs
+
+A PR that builds on another open PR's branch is a GitHub stack, never a plain PR with `--base <that branch>` (that merges into the branch instead of `main`). Open it with `-s <parent branch>` from your own branch:
+
+```bash
+./create-pr.sh -l PE-193 -t "Feature: use the new column" -s PE-192/add-the-column
+```
+
+The script checks the parent has an open PR and is the top of its stack, rebases on `origin/<parent>`, runs the pre-push checks against the parent, opens the draft with the usual title and body, then runs `gh stack link --remote origin <parent pr> <new pr>` (a new stack, or the parent's stack grown by one) and keeps both PRs drafts (link can mark them ready). Check it with `gh api repos/<owner>/<repo>/stacks?pull_request=<n>`.
+
+- Several layers: open the bottom PR as usual, then each next one with `-s` on the branch below, bottom to top.
+- The script refuses, before touching anything, when you are on `main`/`master`, the parent has no open PR, the parent is mid stack or already has an open PR on top, or the parent targets another branch without being in a GitHub stack (link that chain first: `gh stack link --remote origin <bottom pr> ... <top pr>`). To insert mid stack, do it by hand: `gh stack unstack <stack>`, then `gh stack link` the full order.
+- `-b` is only for a plain PR on another long lived base (a release branch) when Thinh asks for it; `-s` and `-b` together fail.
+- Merge stacks with `gh stack merge <pr> --yes --squash`; auto merge does not work on stacked PRs.
 
 ## Error Tracking Issues
 
