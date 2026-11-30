@@ -201,6 +201,8 @@ LINEAR_URL="https://linear.app/plain/issue/${LINEAR_ID}"
 CALLOUTS=$(cat <<'BODYEOF'
 <!--
 
+Write this description per ~/dotfiles/PR-DESCRIPTION-STYLE.md (create-pr skill).
+
 > [!NOTE]
 > Useful information that users should know, even when skimming content.
 
@@ -262,3 +264,4 @@ if [ -n "$PARENT" ]; then
 fi
 
 gh pr view "$BRANCH" --json url --jq '.url'
+echo "Write the description per ~/dotfiles/PR-DESCRIPTION-STYLE.md (create-pr skill)." >&2
