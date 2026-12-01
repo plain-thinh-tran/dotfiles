@@ -7,6 +7,8 @@ set -euo pipefail
 CTX="${1:?usage: review.sh <context-dir> <codex|cursor>}"
 PEER="${2:?usage: review.sh <context-dir> <codex|cursor>}"
 CTX="$(cd "$CTX" && pwd)"
+rm -f "$CTX/$PEER.exit"
+trap 'echo $? >"$CTX/$PEER.exit"' EXIT
 SKILL_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SKILL_DIR/peers.sh"
 peer_name "$PEER" >/dev/null

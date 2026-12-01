@@ -8,6 +8,8 @@ set -euo pipefail
 CTX="${1:?usage: review.sh <context-dir> <codex|cursor|fable> [lenses]}"
 PEER="${2:?usage: review.sh <context-dir> <codex|cursor|fable> [lenses]}"
 CTX="$(cd "$CTX" && pwd)"
+rm -f "$CTX/$PEER.exit"
+trap 'echo $? >"$CTX/$PEER.exit"' EXIT
 SKILL_DIR="$(cd "$(dirname "$0")" && pwd)"
 PRC_DIR="$HOME/.claude/skills/prod-ready-check"
 source "$PRC_DIR/peers.sh"

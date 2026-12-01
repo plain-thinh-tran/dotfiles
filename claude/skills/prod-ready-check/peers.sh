@@ -25,6 +25,14 @@ peer_model() {
   esac
 }
 
+peer_fail() {
+  if [ "$2" -eq 142 ]; then
+    echo "$1 timed out after ${PEER_TIMEOUT:-900}s, see $3" >&2
+  else
+    echo "$1 failed (exit $2), see $3" >&2
+  fi
+}
+
 # run_peer <peer> <repo-dir> <schema> <out-json> <log> <prompt>
 run_peer() {
   local peer="$1" repo="$2" schema="$3" out="$4" log="$5" prompt="$6"
@@ -39,7 +47,7 @@ run_peer() {
       --ephemeral \
       --output-schema "$schema" \
       -o "$out" \
-      "$prompt" </dev/null >"$log" 2>&1 || { echo "codex failed or timed out after ${PEER_TIMEOUT:-900}s, see $log" >&2; return 1; }
+      "$prompt" </dev/null >"$log" 2>&1 || { peer_fail codex $? "$log"; return 1; }
     ;;
   cursor)
     local agent
@@ -55,7 +63,7 @@ run_peer() {
       "$prompt
 
 Your final reply must be only one JSON object matching this JSON schema, with no prose before or after it and no code fences:
-$(cat "$schema")" </dev/null >"$log" 2>"${log%.log}.err" || { echo "cursor failed or timed out after ${PEER_TIMEOUT:-900}s, see $log" >&2; return 1; }
+$(cat "$schema")" </dev/null >"$log" 2>"${log%.log}.err" || { peer_fail cursor $? "$log"; return 1; }
     jq -e '.is_error == false' "$log" >/dev/null || { echo "cursor run failed, see $log" >&2; return 1; }
     jq -r '.result' "$log" | python3 -I -c '
 import json, sys
@@ -90,7 +98,7 @@ json.dump(found, sys.stdout, indent=2)
       --strict-mcp-config \
       --max-budget-usd "${FABLE_BUDGET_USD:-10}" \
       --allowedTools Read Grep Glob "Bash(git show:*)" "Bash(git grep:*)" "Bash(git log:*)" "Bash(git diff:*)" \
-      --disallowedTools Edit Write NotebookEdit WebFetch WebSearch Task Agent) </dev/null >"$log" 2>"${log%.log}.err" || { echo "fable failed or timed out after ${PEER_TIMEOUT:-900}s, see $log" >&2; return 1; }
+      --disallowedTools Edit Write NotebookEdit WebFetch WebSearch Task Agent) </dev/null >"$log" 2>"${log%.log}.err" || { peer_fail fable $? "$log"; return 1; }
     jq -e '.is_error == false and .structured_output != null' "$log" >/dev/null || { echo "fable run failed, see $log" >&2; return 1; }
     jq '.structured_output' "$log" >"$out"
     ;;
