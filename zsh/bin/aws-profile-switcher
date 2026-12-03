@@ -1,30 +1,58 @@
 #!/bin/zsh
 
-first=(devlocal prod-uk dev-uk)
-last=(pewh)
 all=("${(@f)$(aws configure list-profiles)}")
-arr=()
-for p in $first; do (( ${all[(Ie)$p]} )) && arr+=$p; done
-for p in $all; do (( ${first[(Ie)$p]} || ${last[(Ie)$p]} )) || arr+=$p; done
-for p in $last; do (( ${all[(Ie)$p]} )) && arr+=$p; done
+main_order=(devlocal dev-uk prod-uk prod-us)
+personal_order=(pewh)
+
+main=() database=() other=() personal=()
+for p in $main_order; do (( ${all[(Ie)$p]} )) && main+=$p; done
+for p in $personal_order; do (( ${all[(Ie)$p]} )) && personal+=$p; done
+for p in $all; do
+    (( ${main_order[(Ie)$p]} || ${personal_order[(Ie)$p]} )) && continue
+    if [[ $p == *-database-access ]]; then database+=$p; else other+=$p; fi
+done
+
+arr=($main $database $other $personal)
+titles=(Main Database Other Personal)
+counts=(${#main} ${#database} ${#other} ${#personal})
+
+cols=() widths=()
+n=0 rows=0
+for c in {1..4}; do
+    lines=("${titles[$c]}" "")
+    w=${#titles[$c]}
+    for (( i = 1; i <= counts[c]; i++ )); do
+        (( n++ ))
+        line="$n) ${arr[$n]}"
+        lines+=$line
+        (( ${#line} > w )) && w=${#line}
+    done
+    (( ${#lines} > rows )) && rows=${#lines}
+    cols+=("${(pj:\n:)lines}")
+    widths+=$w
+done
 
 echo "Available AWS profiles:"
 echo ""
-
-# Display options with spacing
-for i in {1..${#arr[@]}}; do
-    echo "$i) ${arr[$i]}"
+for (( r = 1; r <= rows; r++ )); do
+    row=""
+    for c in {1..4}; do
+        col_lines=("${(@f)cols[$c]}")
+        row+="${(r:widths[c]+4:)${col_lines[$r]}}"
+    done
+    while [[ $row == *" " ]]; do row=${row% }; done
+    echo "$row"
 done
-echo "$((${#arr[@]} + 1))) Quit"
+echo ""
+echo "q) Quit"
 echo ""
 
-# Get user selection
 echo -n "Select profile: "
 read choice
 
-if [[ "$choice" -eq $((${#arr[@]} + 1)) ]]; then
+if [[ "$choice" == q || -z "$choice" ]]; then
     echo "QUIT"
-elif [[ "$choice" -ge 1 && "$choice" -le ${#arr[@]} ]]; then
+elif [[ "$choice" == <-> && "$choice" -ge 1 && "$choice" -le ${#arr[@]} ]]; then
     opt="${arr[$choice]}"
     export AWS_PROFILE="$opt"
     export AWS_DEFAULT_PROFILE="$opt"
