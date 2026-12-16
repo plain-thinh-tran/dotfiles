@@ -4,7 +4,7 @@ The description is lean: a reviewer reads it in under a minute and understands t
 
 Shape:
 
-1. The `> Fixes` line (the script writes it).
+1. The `> Fixes` line (the script writes it), then the artifact callout when the PR has artifacts (`link-artifacts.py` in the create-pr skill writes it; keep the text between its markers when editing).
 2. What changed, in one sentence: the outcome for users or the system, not the code.
 3. The terms a reader needs for the rest, as bullets right under that sentence.
 4. `## Why`: what this PR unlocks, in one or two plain sentences.

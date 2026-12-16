@@ -59,6 +59,23 @@ Before running the script, try to produce evidence that the change is needed and
 
 The section is optional: add it only when the result has substantial numbers or shows the change working, formatted per Evidence in `~/dotfiles/PR-DESCRIPTION-STYLE.md`. When nothing worth showing came out, leave it out and say in one line how the change was checked. If evidence needs something you cannot get (a login, an account in the right state), say so and ask rather than skipping silently.
 
+## Artifacts
+
+An artifact is an HTML or Markdown page shown in the PR's Artifacts tab. Publish one when a picture explains the change faster than the description can: an architecture or flow that changed, a before and after, a report too long for `## Evidence`. Most PRs have none.
+
+Once the description is written, publish the page and link it:
+
+```bash
+gh pr-artifact publish <pr url> "<file>.html#<Name>"
+./link-artifacts.py <pr url> "<Name>=<what it shows, as a short phrase>"
+```
+
+`link-artifacts.py` puts a callout under the `> Fixes` line that links every artifact on the PR, including ones a bot or teammate published. Run it again after publishing another artifact, or after a description edit that dropped the callout. Done when the live description shows one link with text per artifact.
+
+- Make interactive pages with CSS alone (radio inputs and `:has()`), because GitHub's preview did not run inline JavaScript when tried.
+- Publishing again under the same name replaces the page and keeps its link.
+- The page follows the Evidence rules on placeholders and private data in `~/dotfiles/PR-DESCRIPTION-STYLE.md`.
+
 ## Before running
 
 - One logical change per PR. If you can't summarize it in one title, split it.
