@@ -188,6 +188,8 @@ for skill_dir in "${skill_dirs[@]}"; do
   done < <(find "$skill_dir" -type f)
 done
 
+link "$DOTFILES_DIR/claude/skills/draw-diagram" "$HOME/.codex/skills/draw-diagram"
+
 MATTPOCOCK_SKILLS="$DOTFILES_DIR/claude/vendor/mattpocock-skills/skills/productivity"
 if [ -d "$MATTPOCOCK_SKILLS" ]; then
   info "Linking mattpocock skills..."
