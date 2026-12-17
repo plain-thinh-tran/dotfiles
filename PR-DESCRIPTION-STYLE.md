@@ -14,7 +14,7 @@ Shape:
 4. `## Why`: the problem behind the PR or what it unblocks, in one sentence, two at most. It only says what the summary does not. Leave it out when the summary already gives the reason (`..., so invited users see the invite`) or when the PR only puts something behind a flag or adds a domain, name or setting whose purpose is plain.
 5. `## Changes`, only when the PR changes a flow that the summary cannot describe: one `Before` and one `Now` line. When the PR also changes a second behaviour (a request that failed now succeeds), it gets its own pair or a short sentence; never drop it.
 6. `## Evidence`, only for production data from before the fix that sizes the problem or proves the cause and takes more than one number (error counts per case, an incident window), or when the PR changes a lint rule, a test or CI and the result is the point. One table or up to three lines. Numbers that show your own work is correct (a verified backfill, a clean dry run, passing tests) are not evidence.
-7. `## Rollout`, only for a step that breaks the deploy when skipped: another PR that must deploy first, a secret or index that must exist. One bullet per step. A check you want someone to run, before or after the merge, is not a step.
+7. `## Rollout`, only for a step that breaks the deploy or harms users when skipped: another PR that must ship first or together, a secret or index that must exist. One bullet per step, with what goes wrong without it. A check you want someone to run, before or after the merge, is not a step.
 
 Everything else you checked or still doubt goes in the chat reply to Thinh when the PR is up, not in the description: passing tests, local runs, unverified caveats, open questions, and things to check or rerun after the deploy.
 
@@ -116,8 +116,6 @@ Customers manage access through IdP groups, so a user in a Viewer group and a cu
 Before   WorkOS ── role  = viewer ────────────────────────────────────▶ Plain: Viewer        ✗ custom role lost
 Now      WorkOS ── roles = [viewer, billing team] ── highest priority ─▶ Plain: Billing team
 ```
-
-Users with a single role sync exactly as today.
 ````
 
 Race variant, when the flow needs a sequence diagram:
