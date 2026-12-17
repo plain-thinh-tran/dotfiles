@@ -1,21 +1,31 @@
-codex gpt-5.6-luna  Older fast and efficient model.
-codex gpt-5.6-sol  Older generation workhorse model.
-codex gpt-5.6-terra  Older balanced model for straightforward work.
-codex gpt-6-astra  Frontier intelligence for the most demanding work.
+codex gpt-5.6-luna  Legacy fast model for simpler tasks.
+codex gpt-6-astra  Previous generation model for complex coding and professional work.
 codex gpt-6-luna  Fast and affordable model for easier tasks.
-codex gpt-6-sol  Previous generation workhorse model.
-codex gpt-6.1-sol  Latest workhorse model for coding and everyday work.
+codex gpt-6-sol  Legacy model for coding and everyday work.
+codex gpt-6.1-sol  Previous generation model for coding and everyday work.
+codex gpt-6.1-terra  Efficient model that excels at visual understanding and computer use.
+codex gpt-6.2-astra  Previous generation model for complex coding and professional work.
+codex gpt-6.2-sol  Fast, go-to model for coding and everyday work.
+codex gpt-6.3-astra  Our most capable and intuitive model.
 cursor auto  Auto (default)
 cursor claude-4-sonnet  Claude Sonnet 4
 cursor claude-4-sonnet-thinking  Claude Sonnet 4 Thinking
 cursor claude-4.5-opus-high  Claude Opus 4.5
 cursor claude-4.5-opus-high-thinking  Claude Opus 4.5 Thinking
-cursor claude-4.5-sonnet  Claude Sonnet 4.5
-cursor claude-4.5-sonnet-thinking  Claude Sonnet 4.5 Thinking
 cursor claude-4.6-opus-high  Claude Opus 4.6 1M
 cursor claude-4.6-opus-high-thinking  Claude Opus 4.6 1M Thinking
+cursor claude-4.6-opus-low  Claude Opus 4.6 1M Low
+cursor claude-4.6-opus-low-thinking  Claude Opus 4.6 1M Low Thinking
 cursor claude-4.6-opus-max  Claude Opus 4.6 1M Max
 cursor claude-4.6-opus-max-thinking  Claude Opus 4.6 1M Max Thinking
+cursor claude-4.6-opus-medium  Claude Opus 4.6 1M Medium
+cursor claude-4.6-opus-medium-thinking  Claude Opus 4.6 1M Medium Thinking
+cursor claude-4.6-sonnet-high  Claude Sonnet 4.6 1M High
+cursor claude-4.6-sonnet-high-thinking  Claude Sonnet 4.6 1M High Thinking
+cursor claude-4.6-sonnet-low  Claude Sonnet 4.6 1M Low
+cursor claude-4.6-sonnet-low-thinking  Claude Sonnet 4.6 1M Low Thinking
+cursor claude-4.6-sonnet-max  Claude Sonnet 4.6 1M Max
+cursor claude-4.6-sonnet-max-thinking  Claude Sonnet 4.6 1M Max Thinking
 cursor claude-4.6-sonnet-medium  Claude Sonnet 4.6 1M
 cursor claude-4.6-sonnet-medium-thinking  Claude Sonnet 4.6 1M Thinking
 cursor claude-fable-5-1-high  Claude Fable 5.1 1M (NO ZDR)
@@ -28,6 +38,11 @@ cursor claude-fable-5-1-thinking-max  Claude Fable 5.1 1M Max Thinking (NO ZDR)
 cursor claude-fable-5-1-thinking-medium  Claude Fable 5.1 1M Medium Thinking (NO ZDR)
 cursor claude-fable-5-1-thinking-xhigh  Claude Fable 5.1 1M Extra High Thinking (NO ZDR)
 cursor claude-fable-5-1-xhigh  Claude Fable 5.1 1M Extra High (NO ZDR)
+cursor claude-fable-5-2-high  Claude Fable 5.2 1M (NO ZDR)
+cursor claude-fable-5-2-low  Claude Fable 5.2 1M Low (NO ZDR)
+cursor claude-fable-5-2-max  Claude Fable 5.2 1M Max (NO ZDR)
+cursor claude-fable-5-2-medium  Claude Fable 5.2 1M Medium (NO ZDR)
+cursor claude-fable-5-2-xhigh  Claude Fable 5.2 1M Extra High (NO ZDR)
 cursor claude-fable-5-high  Claude Fable 5 1M (NO ZDR)
 cursor claude-fable-5-low  Claude Fable 5 1M Low (NO ZDR)
 cursor claude-fable-5-max  Claude Fable 5 1M Max (NO ZDR)
@@ -38,16 +53,16 @@ cursor claude-fable-5-thinking-max  Claude Fable 5 1M Max Thinking (NO ZDR)
 cursor claude-fable-5-thinking-medium  Claude Fable 5 1M Medium Thinking (NO ZDR)
 cursor claude-fable-5-thinking-xhigh  Claude Fable 5 1M Extra High Thinking (NO ZDR)
 cursor claude-fable-5-xhigh  Claude Fable 5 1M Extra High (NO ZDR)
-cursor claude-haiku-5-5-high  Claude Haiku 5.5  High No Thinking
-cursor claude-haiku-5-5-low  Claude Haiku 5.5  Low No Thinking
-cursor claude-haiku-5-5-max  Claude Haiku 5.5  Max No Thinking
-cursor claude-haiku-5-5-medium  Claude Haiku 5.5  Medium No Thinking
-cursor claude-haiku-5-5-thinking-high  Claude Haiku 5.5  High
-cursor claude-haiku-5-5-thinking-low  Claude Haiku 5.5  Low
-cursor claude-haiku-5-5-thinking-max  Claude Haiku 5.5  Max
-cursor claude-haiku-5-5-thinking-medium  Claude Haiku 5.5  Medium
-cursor claude-haiku-5-5-thinking-xhigh  Claude Haiku 5.5  Extra High
-cursor claude-haiku-5-5-xhigh  Claude Haiku 5.5  Extra High No Thinking
+cursor claude-haiku-5-5-high  Claude Haiku 5.5 High No Thinking
+cursor claude-haiku-5-5-low  Claude Haiku 5.5 Low No Thinking
+cursor claude-haiku-5-5-max  Claude Haiku 5.5 Max No Thinking
+cursor claude-haiku-5-5-medium  Claude Haiku 5.5 Medium No Thinking
+cursor claude-haiku-5-5-thinking-high  Claude Haiku 5.5 High
+cursor claude-haiku-5-5-thinking-low  Claude Haiku 5.5 Low
+cursor claude-haiku-5-5-thinking-max  Claude Haiku 5.5 Max
+cursor claude-haiku-5-5-thinking-medium  Claude Haiku 5.5 Medium
+cursor claude-haiku-5-5-thinking-xhigh  Claude Haiku 5.5 Extra High
+cursor claude-haiku-5-5-xhigh  Claude Haiku 5.5 Extra High No Thinking
 cursor claude-opus-4-7-high  Claude Opus 4.7 1M High
 cursor claude-opus-4-7-low  Claude Opus 4.7 1M Low
 cursor claude-opus-4-7-max  Claude Opus 4.7 1M Max
@@ -81,11 +96,11 @@ cursor claude-opus-5-thinking-low  Claude Opus 5 1M Low Thinking
 cursor claude-opus-5-thinking-max  Claude Opus 5 1M Max Thinking
 cursor claude-opus-5-thinking-medium  Claude Opus 5 1M Medium Thinking
 cursor claude-opus-5-thinking-xhigh  Claude Opus 5 1M Extra High Thinking
-cursor claude-sonnet-5-5-high  Claude Sonnet 5.5  High
-cursor claude-sonnet-5-5-low  Claude Sonnet 5.5  Low
-cursor claude-sonnet-5-5-max  Claude Sonnet 5.5  Max
-cursor claude-sonnet-5-5-medium  Claude Sonnet 5.5  Medium
-cursor claude-sonnet-5-5-xhigh  Claude Sonnet 5.5  Extra High
+cursor claude-sonnet-5-5-high  Claude Sonnet 5.5 High
+cursor claude-sonnet-5-5-low  Claude Sonnet 5.5 Low
+cursor claude-sonnet-5-5-max  Claude Sonnet 5.5 Max
+cursor claude-sonnet-5-5-medium  Claude Sonnet 5.5 Medium
+cursor claude-sonnet-5-5-xhigh  Claude Sonnet 5.5 Extra High
 cursor claude-sonnet-5-high  Claude Sonnet 5 1M
 cursor claude-sonnet-5-low  Claude Sonnet 5 1M Low
 cursor claude-sonnet-5-max  Claude Sonnet 5 1M Max
@@ -104,22 +119,39 @@ cursor cursor-grok-4.6-high  Grok 4.6
 cursor cursor-grok-4.6-low  Grok 4.6 Low
 cursor cursor-grok-4.6-medium  Grok 4.6 Medium
 cursor cursor-grok-4.6-xhigh  Grok 4.6 Extra High
+cursor deepseek-v41-flash-1017-high  DeepSeek V4.1 Flash 1017 High
+cursor deepseek-v41-flash-1017-low  DeepSeek V4.1 Flash 1017 Low
+cursor deepseek-v41-flash-1017-max  DeepSeek V4.1 Flash 1017 Max
+cursor deepseek-v41-flash-1017-medium  DeepSeek V4.1 Flash 1017 Medium
+cursor deepseek-v41-flash-1017-none  DeepSeek V4.1 Flash 1017 None
 cursor gemini-3-flash  Gemini 3 Flash
 cursor gemini-3.1-pro  Gemini 3.1 Pro
 cursor gemini-3.5-flash  Gemini 3.5 Flash
-cursor gemini-3.6-flash-high  Gemini 3.6 Flash
-cursor gemini-3.6-flash-low  Gemini 3.6 Flash Low
-cursor gemini-3.6-flash-medium  Gemini 3.6 Flash Medium
-cursor gemini-3.6-flash-minimal  Gemini 3.6 Flash Minimal
-cursor gemini-3.7-flash-high  Gemini 3.7 Flash
-cursor gemini-3.7-flash-low  Gemini 3.7 Flash Low
-cursor gemini-3.7-flash-medium  Gemini 3.7 Flash Medium
 cursor gemini-3.8-flash-high  Gemini 3.8 Flash High
 cursor gemini-3.8-flash-low  Gemini 3.8 Flash Low
 cursor gemini-3.8-flash-medium  Gemini 3.8 Flash Medium
+cursor gemini-4-argon-high  Gemini 4 Argon High
+cursor gemini-4-argon-low  Gemini 4 Argon Low
+cursor gemini-4-argon-medium  Gemini 4 Argon Medium
+cursor gemini-4-carbon-high  Gemini 4 Carbon High
+cursor gemini-4-carbon-low  Gemini 4 Carbon Low
+cursor gemini-4-carbon-medium  Gemini 4 Carbon Medium
+cursor gemini-4-hydrogen-high  Gemini 4 Hydrogen High
+cursor gemini-4-hydrogen-low  Gemini 4 Hydrogen Low
+cursor gemini-4-hydrogen-medium  Gemini 4 Hydrogen Medium
+cursor gemini-4-hydrogen-xhigh  Gemini 4 Hydrogen Extra High
+cursor gemini-4-neon-high  Gemini 4 Neon High
+cursor gemini-4-neon-low  Gemini 4 Neon Low
+cursor gemini-4-neon-medium  Gemini 4 Neon Medium
+cursor gemini-4-neon-xhigh  Gemini 4 Neon Extra High
 cursor glm-5.2-high  GLM 5.2
 cursor glm-5.2-max  GLM 5.2 Max
-cursor gpt-5-mini  GPT-5 Mini
+cursor glm-5p3-flash-high  GLM 5.3 Flash High
+cursor glm-5p3-flash-low  GLM 5.3 Flash Low
+cursor glm-5p3-flash-max  GLM 5.3 Flash Max
+cursor glm-5p3-high  GLM 5.3 High
+cursor glm-5p3-low  GLM 5.3 Low
+cursor glm-5p3-max  GLM 5.3 Max
 cursor gpt-5.1  GPT-5.1
 cursor gpt-5.1-high  GPT-5.1 High
 cursor gpt-5.1-low  GPT-5.1 Low
@@ -144,6 +176,7 @@ cursor gpt-5.4-nano-low  GPT-5.4 Nano Low
 cursor gpt-5.4-nano-medium  GPT-5.4 Nano
 cursor gpt-5.4-nano-none  GPT-5.4 Nano None
 cursor gpt-5.4-nano-xhigh  GPT-5.4 Nano Extra High
+cursor gpt-5.4-none  GPT-5.4 1M None
 cursor gpt-5.4-xhigh  GPT-5.4 1M Extra High
 cursor gpt-5.5-extra-high  GPT-5.5 1M Extra High
 cursor gpt-5.5-high  GPT-5.5 1M High
@@ -168,17 +201,72 @@ cursor gpt-5.6-terra-max  GPT-5.6 Terra 1M Max
 cursor gpt-5.6-terra-medium  GPT-5.6 Terra 1M
 cursor gpt-5.6-terra-none  GPT-5.6 Terra 1M None
 cursor gpt-5.6-terra-xhigh  GPT-5.6 Terra 1M Extra High
-cursor grok-4.7-high  Grok 4.7  High
-cursor grok-4.7-low  Grok 4.7  Low
-cursor grok-4.7-medium  Grok 4.7  Medium
-cursor grok-4.7-xhigh  Grok 4.7  Extra High
+cursor gpt-6-astra-high  GPT-6 Astra High
+cursor gpt-6-astra-low  GPT-6 Astra Low
+cursor gpt-6-astra-max  GPT-6 Astra Max
+cursor gpt-6-astra-medium  GPT-6 Astra Medium
+cursor gpt-6-astra-xhigh  GPT-6 Astra Extra High
+cursor gpt-6-luna-high  GPT-6 Luna High
+cursor gpt-6-luna-low  GPT-6 Luna Low
+cursor gpt-6-luna-max  GPT-6 Luna Max
+cursor gpt-6-luna-medium  GPT-6 Luna Medium
+cursor gpt-6-luna-none  GPT-6 Luna None
+cursor gpt-6-luna-xhigh  GPT-6 Luna Extra High
+cursor gpt-6-sol-high  GPT-6 Sol High
+cursor gpt-6-sol-low  GPT-6 Sol Low
+cursor gpt-6-sol-max  GPT-6 Sol Max
+cursor gpt-6-sol-medium  GPT-6 Sol Medium
+cursor gpt-6-sol-none  GPT-6 Sol None
+cursor gpt-6-sol-xhigh  GPT-6 Sol Extra High
+cursor gpt-6.1-sol-high  GPT-6.1 Sol High
+cursor gpt-6.1-sol-low  GPT-6.1 Sol Low
+cursor gpt-6.1-sol-max  GPT-6.1 Sol Max
+cursor gpt-6.1-sol-medium  GPT-6.1 Sol Medium
+cursor gpt-6.1-sol-xhigh  GPT-6.1 Sol Extra High
+cursor gpt-6.1-terra-high  GPT-6.1 Terra High
+cursor gpt-6.1-terra-low  GPT-6.1 Terra Low
+cursor gpt-6.1-terra-max  GPT-6.1 Terra Max
+cursor gpt-6.1-terra-medium  GPT-6.1 Terra Medium
+cursor gpt-6.1-terra-none  GPT-6.1 Terra None
+cursor gpt-6.1-terra-xhigh  GPT-6.1 Terra Extra High
+cursor gpt-6.2-astra-high  GPT-6.2 Astra High
+cursor gpt-6.2-astra-low  GPT-6.2 Astra Low
+cursor gpt-6.2-astra-max  GPT-6.2 Astra Max
+cursor gpt-6.2-astra-medium  GPT-6.2 Astra Medium
+cursor gpt-6.2-astra-xhigh  GPT-6.2 Astra Extra High
+cursor gpt-6.2-sol-high  GPT-6.2 Sol High
+cursor gpt-6.2-sol-low  GPT-6.2 Sol Low
+cursor gpt-6.2-sol-max  GPT-6.2 Sol Max
+cursor gpt-6.2-sol-medium  GPT-6.2 Sol Medium
+cursor gpt-6.2-sol-xhigh  GPT-6.2 Sol Extra High
+cursor gpt-6.3-astra-high  GPT-6.3 Astra High
+cursor gpt-6.3-astra-low  GPT-6.3 Astra Low
+cursor gpt-6.3-astra-max  GPT-6.3 Astra Max
+cursor gpt-6.3-astra-medium  GPT-6.3 Astra Medium
+cursor gpt-6.3-astra-xhigh  GPT-6.3 Astra Extra High
+cursor grok-4.7-high  Grok 4.7 High
+cursor grok-4.7-low  Grok 4.7 Low
+cursor grok-4.7-medium  Grok 4.7 Medium
+cursor grok-4.7-xhigh  Grok 4.7 Extra High
 cursor kimi-k2.7-code  Kimi K2.7 Code
 cursor kimi-k3-high  Kimi K3 High
 cursor kimi-k3-low  Kimi K3 Low
 cursor kimi-k3-max  Kimi K3
+cursor muse-ember-1.1-high  Muse Ember 1.1 High
+cursor muse-ember-1.1-low  Muse Ember 1.1 Low
+cursor muse-ember-1.1-max  Muse Ember 1.1 Max
+cursor muse-ember-1.1-medium  Muse Ember 1.1 Medium
+cursor muse-ember-1.1-minimal  Muse Ember 1.1 Minimal
+cursor muse-ember-1.1-xhigh  Muse Ember 1.1 Extra High
 cursor muse-spark-1.3-high  Muse Spark 1.3 1M
 cursor muse-spark-1.3-low  Muse Spark 1.3 1M Low
 cursor muse-spark-1.3-max  Muse Spark 1.3 1M Max
 cursor muse-spark-1.3-medium  Muse Spark 1.3 1M Medium
 cursor muse-spark-1.3-minimal  Muse Spark 1.3 1M Minimal
 cursor muse-spark-1.3-xhigh  Muse Spark 1.3 1M Extra High
+cursor muse-wonder-1.0-high  Muse Wonder High
+cursor muse-wonder-1.0-low  Muse Wonder Low
+cursor muse-wonder-1.0-max  Muse Wonder Max
+cursor muse-wonder-1.0-medium  Muse Wonder Medium
+cursor muse-wonder-1.0-minimal  Muse Wonder Minimal
+cursor muse-wonder-1.0-xhigh  Muse Wonder Extra High
