@@ -32,6 +32,8 @@ When the change is a new rule or data shape rather than a broken flow, keep `## 
 
 Add `## Evidence` only when it holds something a reviewer needs to trust the PR: numbers that size the problem or the gain (error counts, failed runs, timings before and after), or the result of running the change in a real environment (dev-uk, plain:live, a browser walk through). "Tests pass" or a restated diff is not evidence; leave the section out.
 
+For technical test results or CI timings, lead with one plain sentence that gives the main result. Keep failures and important caveats visible. Always put the supporting details in a GitHub disclosure widget below the headline. Use `<details>` with a descriptive `<summary>` such as `Test results` or `CI timings`. Leave it collapsed by default. Put the setup, individual runs, tables and links inside, with a blank line after `</summary>` and before `</details>`.
+
 Shape:
 
 - One or two sentences on the setup first: where it ran, what data it ran on, how each run started.
