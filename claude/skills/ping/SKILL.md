@@ -16,9 +16,9 @@ Notify the user with a direct Slack message using the Rocky bot token. Two modes
 
 ## Prerequisite
 
-The bot token must be in the `ROCKY_OAUTH_TOKEN` environment variable (a Slack `xoxb-...` bot token). The scripts read it directly; the token is never hardcoded. Target defaults to Slack user `U0AQCM5FQ7K`, overridable with `SLACK_PING_USER_ID`.
+The bot token (a Slack `xoxb-...` bot token) comes from `ROCKY_OAUTH_TOKEN`, else `SLACK_BOT_TOKEN`, which Raumschiff gives every agent it starts once the bot is saved on Settings → Slack. The scripts read it directly; the token is never hardcoded. Target defaults to Slack user `U0AQCM5FQ7K`, overridable with `SLACK_PING_USER_ID`.
 
-If `ROCKY_OAUTH_TOKEN` is unset, the script exits with a clear error — tell the user to export it in their shell profile.
+If `ROCKY_OAUTH_TOKEN` is unset, the script exits with a clear error — tell the user to save the bot on Raumschiff Settings → Slack.
 
 ## The scripts (deterministic, no LLM in the loop)
 

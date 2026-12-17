@@ -4,18 +4,18 @@
 # Usage: slack-notify.sh "message text"
 #
 # Env:
-#   ROCKY_OAUTH_TOKEN   (required)  Slack bot token (xoxb-...)
+#   ROCKY_OAUTH_TOKEN   (required)  Slack bot token (xoxb-...), else SLACK_BOT_TOKEN (Raumschiff Settings → Slack)
 #   SLACK_PING_USER_ID  (optional)  target Slack user id (default: U0AQCM5FQ7K)
 #
 # Slack's chat.postMessage resolves a user id passed as `channel` to that
 # user's DM channel, so no conversations.open call is needed.
 set -euo pipefail
 
-TOKEN="${ROCKY_OAUTH_TOKEN:-}"
+TOKEN="${ROCKY_OAUTH_TOKEN:-${SLACK_BOT_TOKEN:-}}"
 USER_ID="${SLACK_PING_USER_ID:-U0AQCM5FQ7K}"
 
 if [ -z "$TOKEN" ]; then
-  echo "slack-notify: ROCKY_OAUTH_TOKEN is not set" >&2
+  echo "slack-notify: neither ROCKY_OAUTH_TOKEN nor SLACK_BOT_TOKEN is set" >&2
   exit 1
 fi
 
