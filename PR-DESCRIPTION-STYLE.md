@@ -2,35 +2,41 @@
 
 The description is lean: a reviewer reads it in under a minute and understands the change before opening the diff. Every line serves that reviewer.
 
+The default description is the summary sentence and `## Why`, 25 to 80 words together. Add nothing else unless a reviewer would misunderstand the PR without it. When unsure, leave it out: Thinh deletes extras, and a reviewer can ask.
+
+Never add these, even when they are true and you know them: edge cases and fallbacks, what stays the same, how it is built, what already existed, side changes the diff shows, extra numbers once one has made the point.
+
 Shape:
 
 1. The `> Fixes` line (the script writes it), then the artifact callout when the PR has artifacts (`link-artifacts.py` in the create-pr skill writes it; keep the text between its markers when editing).
 2. What changed, in one sentence: the outcome for users or the system, not the code.
-3. The terms a reader needs for the rest, as bullets right under that sentence.
-4. `## Why`: what this PR unlocks, in one or two plain sentences.
-5. `## Changes`: the `Before` and `Now` lines, then one line on what stays the same.
-6. `## Evidence`, only when it carries substantial numbers or proves the change works in a real environment (see Evidence below). Without one, a single line on how it was checked, when it was checked against a real environment (plain:live, dev-uk).
-7. `## Rollout`, only when something must happen before merge or after deploy: one bullet per action, tagged `Before merge:` or `After deploy:`.
+3. Only when the summary cannot be understood without it: one unfamiliar term, as one bullet right under the sentence.
+4. `## Why`: the problem behind the PR or what it unblocks, in one sentence, two at most. It only says what the summary does not. Leave it out when the summary already gives the reason (`..., so invited users see the invite`) or when the PR only puts something behind a flag or adds a domain, name or setting whose purpose is plain.
+5. `## Changes`, only when the PR changes a flow that the summary cannot describe: one `Before` and one `Now` line. When the PR also changes a second behaviour (a request that failed now succeeds), it gets its own pair or a short sentence; never drop it.
+6. `## Evidence`, only for production data from before the fix that sizes the problem or proves the cause and takes more than one number (error counts per case, an incident window), or when the PR changes a lint rule, a test or CI and the result is the point. One table or up to three lines. Numbers that show your own work is correct (a verified backfill, a clean dry run, passing tests) are not evidence.
+7. `## Rollout`, only for a step that breaks the deploy when skipped: another PR that must deploy first, a secret or index that must exist. One bullet per step. A check you want someone to run, before or after the merge, is not a step.
 
-A small fix (a few lines of CI, config or a one line bug) drops the terms bullets and `## Changes`: the summary sentence, `## Why` and `## Evidence` carry it, and the reviewer reads the diff faster than a Before and Now diagram.
+Everything else you checked or still doubt goes in the chat reply to Thinh when the PR is up, not in the description: passing tests, local runs, unverified caveats, open questions, and things to check or rerun after the deploy.
+
+A small fix (a few lines of CI, config or a one line bug) has no terms and no `## Changes`: the reviewer reads the diff faster than a Before and Now diagram.
 
 Say each fact once. The `Before` line already shows what breaks today, so `## Why` does not restate it, and the summary sentence already says what changed, so `## Changes` does not either.
 
-The terms come first so every later section reads without a lookup. One bullet per non trivial term (domain language, internal names like "debt", "cold sync", "hub role"), in quotes, with its plain meaning and a concrete example value. Keep it to the one to three terms the summary and the `Before` and `Now` lines actually use. Skip terms any Plain engineer knows, and terms the diagram already makes obvious (a process name like "membership sync" needs no definition when the diagram shows what it does).
+The terms come first so every later section reads without a lookup. Write the term (domain language, internal names like "debt", "cold sync", "hub role") in quotes, with its plain meaning and a concrete example value. Skip terms any Plain engineer knows, and terms the diagram already makes obvious (a process name like "membership sync" needs no definition when the diagram shows what it does).
 
 `## Why` justifies the PR from the goal it serves: what it lets us or the customer do next, and why that matters. Link the parent PR or project only when the reviewer has to open it to follow. No diagram, no bullets.
 
-`## Changes` is the `Before` and `Now` lines in a code block, one pair per behaviour that changed; mark each broken `Before` with `✗` and the error. Under it, one plain sentence on the scope that stays the same (which customers, orgs or paths see no difference). Add bullets only for an edge case a reviewer would get wrong without being told; edge cases the Evidence line or the tests already prove stay out. Never implementation steps: no function names, no removed helpers, no settings the reviewer does not have to act on. For a race or a multi actor flow, a sequence diagram follows the `Before` and `Now` lines, with numbered steps walking it.
+`## Changes` is the `Before` and `Now` lines in a code block, one pair per behaviour that changed; mark each broken `Before` with `✗` and the error. Nothing goes under it. Never implementation steps: no function names, no removed helpers, no settings the reviewer does not have to act on. For a race or a multi actor flow, a sequence diagram follows the `Before` and `Now` lines, with numbered steps walking it.
 
 Every sentence says what the system now does with what. No vague verbs ("leave alone", "handle", "support", "safely", "respect"): a reader can take "sync leaves hub roles alone" to mean sync stops touching the org. Write "sync ignores hub roles and still applies the workspace role" instead. When a sentence names a component, say which part of its behaviour changed and which part stays.
 
-Plain words describe what happens, not which function does it. Name code only where the reviewer needs it to find their way. Investigation detail (log trails, raw queries, prod lookups) lives in the Linear issue; only the numbers or results that justify the PR go in `## Evidence`. Add evidence, rollout, backfill, follow ups or test notes only when the reviewer needs them to trust or ship the change.
+Plain words describe what happens, not which function does it. Name code only where the reviewer needs it to find their way. Investigation detail (log trails, raw queries, prod lookups) lives in the Linear issue; a single number that justifies the PR goes in `## Why` instead of its own section.
 
-When the change is a new rule or data shape rather than a broken flow, keep `## Changes` to the two or three points a reviewer must hold in their head (the defaults, the limits). Leave what the diff already shows (which layers carry a field, event defaults, permission checks, error codes) to the diff. Then show the rule applied to one real case from production, with the actual values in place, and end with one sentence on what that means for a user.
+When the change is a new rule or data shape rather than a broken flow, keep `## Changes` to the two or three points a reviewer must hold in their head (the defaults, the limits). Leave what the diff already shows (which layers carry a field, event defaults, permission checks, error codes) to the diff.
 
 ## Evidence
 
-Add `## Evidence` only when it holds something a reviewer needs to trust the PR: numbers that size the problem or the gain (error counts, failed runs, timings before and after), or the result of running the change in a real environment (dev-uk, plain:live, a browser walk through). "Tests pass" or a restated diff is not evidence; leave the section out.
+`## Evidence` sizes the problem with production data from before the fix (error counts, failed runs, affected workspaces), or gives the result when the PR is about a lint rule, a test, CI or speed (timings before and after). A run on dev-uk, plain:live or a browser that only shows the change works goes in the chat reply, and so does "tests pass".
 
 For technical test results or CI timings, lead with one plain sentence that gives the main result. Keep failures and important caveats visible. Always put the supporting details in a GitHub disclosure widget below the headline. Use `<details>` with a descriptive `<summary>` such as `Test results` or `CI timings`. Leave it collapsed by default. Put the setup, individual runs, tables and links inside, with a blank line after `</summary>` and before `</details>`.
 
@@ -40,22 +46,6 @@ Shape:
 - Then the data, in the smallest form that holds it: a table of three or four short columns, a timing bar chart, or two or three bullets. Bold the key value in each row. No URLs, paths or query strings inside table cells; link a run id or PR number instead.
 - Caveats and untested cases go in a `> [!NOTE]` callout, a hint about prod in `> [!TIP]`, never in a closing paragraph.
 - Replace customer and workspace names and ids with placeholders (`Workspace A`), and never include test credentials or personal emails.
-
-Example from a browser walk through:
-
-```markdown
-## Evidence
-
-Same branch run locally against dev-uk, signed in as a test user whose hub links two workspaces, `Workspace A` and `Workspace B` (in picker order). Each run starts signed out and picks the hub in AuthKit; Plain's picker never showed.
-
-| Case | Before picking the hub | Lands on |
-| --- | --- | --- |
-| First login | Nothing stored | **Workspace A** (first in picker) |
-| Returning | Used `Workspace B`, logged out | **Workspace B** (last used) |
-
-> [!NOTE]
-> No hub workspace and pending invites are covered by unit tests only.
-```
 
 Example sizing a problem:
 
@@ -128,13 +118,6 @@ Now      WorkOS ── roles = [viewer, billing team] ── highest priority �
 ```
 
 Users with a single role sync exactly as today.
-
-Checked on dev-uk with plain:live: the same user got Viewer on main and the custom role on this branch.
-
-## Rollout
-
-- Before merge: set the SpaceXSI and Vercel priorities, so their roles above Support keep winning.
-- After deploy: run `backfillWorkOSMemberships` for the 16 affected orgs.
 ````
 
 Race variant, when the flow needs a sequence diagram:
@@ -159,6 +142,10 @@ caller                  store                  handler
 1. <One sentence per arrow group, in plain words.>
 2. <...>
 ````
+
+## Final Cut
+
+Before you post, read each sentence, bullet and diagram line and ask: would the reviewer still know what changed and why without it? If yes, delete it. Then check that the why is still there.
 
 ## Editing
 
